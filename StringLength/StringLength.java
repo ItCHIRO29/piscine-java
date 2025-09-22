@@ -1,13 +1,12 @@
 public class StringLength {
     public static int getStringLength(String s) {
-        if (s != "" || s != null) {
-            return s.length();
-        } else {
+        if (s == null) {
             return 0;
         }
+        return s.length();
     }
 
     public static void main(String[] args) {
-        System.out.println(getStringLength(""));
+        System.out.println(getStringLength(null));
     }
 }
