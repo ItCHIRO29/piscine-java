@@ -1,6 +1,3 @@
-package Chifoumi;
-
-// import Chifoumi.chifoumiAction;
 
 public class Chifoumi {
     public static ChifoumiAction getActionBeatenBy(ChifoumiAction chifoumiAction) {
