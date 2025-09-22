@@ -1,4 +1,3 @@
-package CleanExtract;
 
 import java.util.Arrays;
 
@@ -17,7 +16,7 @@ public class CleanExtract {
             part = part.trim();
             int firstDot = part.indexOf('.');
             int lastDot = part.lastIndexOf('.');
-            
+
             if (firstDot != -1 && lastDot != -1) {
                 String extracted = "";
                 if (lastDot > firstDot) {
