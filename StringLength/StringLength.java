@@ -8,6 +8,6 @@ public class StringLength {
     }
 
     public static void main(String[] args) {
-    System.out.println(getStringLength(""));
+        System.out.println(getStringLength(""));
     }
 }
