@@ -2,6 +2,9 @@
 
 public class ComputeArray {
     public static int[] computeArray(int[] array) {
+        if (array == null) {
+            throw new IllegalArgumentException("Null value");
+        }
         int[] res = new int[array.length];
         for (int i = 0; i < array.length; i++) {
             int elem = array[i];
