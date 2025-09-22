@@ -7,7 +7,7 @@ public class Palindrome {
         }
         StringBuilder temp = new StringBuilder(s.toLowerCase());
         String x = temp.reverse().toString();
-        return s.equals(x);
+        return s.toLowerCase().equals(x);
     }
 
     public static void main(String[] args) {
