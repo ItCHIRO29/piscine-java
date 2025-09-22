@@ -1,4 +1,3 @@
-package StringContains;
 
 public class StringContains {
     public static boolean isStringContainedIn(String subString, String s) {
