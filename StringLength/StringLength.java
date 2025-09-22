@@ -7,7 +7,7 @@ public class StringLength {
         }
     }
 
-    // public static void main(String[] args) {
-    // System.out.println(getStringLength("hello"));
-    // }
+    public static void main(String[] args) {
+    System.out.println(getStringLength(""));
+    }
 }
