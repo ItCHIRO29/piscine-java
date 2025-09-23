@@ -32,8 +32,8 @@ public class CatInFile {
         String input = "input file test\n";
         ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes());
         System.setIn(in);
-        CatInFile.cat(new String[] { "output.txt" });
-        String fileContent = new String(Files.readAllBytes(Paths.get("output.txt")));
+        CatInFile.cat(new String[] { "output" });
+        String fileContent = new String(Files.readAllBytes(Paths.get("output")));
         System.out.println(fileContent.equals(input));
     }
 }
