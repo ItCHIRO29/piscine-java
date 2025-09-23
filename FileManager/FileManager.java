@@ -11,11 +11,12 @@ public class FileManager {
         File file = new File(fileName);
         boolean done = file.createNewFile();
         if (!done) {
-            //System.out.println("Failed to created " + fileName);
+            // System.out.println("Failed to created " + fileName);
             return;
         }
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
             writer.write(content);
+            writer.newLine();
         } catch (IOException e) {
             System.out.println("An error occurred.");
             // e.printStackTrace();
@@ -26,22 +27,24 @@ public class FileManager {
         if (fileName.isEmpty()) {
             return "";
         }
+        String res = "";
         try (FileInputStream f = new FileInputStream(fileName)) {
             byte[] buf = new byte[4096];
             int bytesRead;
             while ((bytesRead = f.read(buf)) != -1) {
-                System.out.write(buf, 0, bytesRead);
+                // System.out.write(buf, 0, bytesRead);
+                res += bytesRead;
             }
             System.out.flush();
         }
-        return "";
+        return res;
     }
 
     public static void deleteFile(String fileName) {
         File file = new File(fileName);
         boolean _done = file.delete();
         // if (!done) {
-        //     return;
+        // return;
         // }
     }
 
