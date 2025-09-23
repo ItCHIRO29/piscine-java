@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class FileManager {
     public static void createFile(String fileName, String content) throws IOException {
@@ -27,30 +28,31 @@ public class FileManager {
         if (fileName.isEmpty()) {
             return "";
         }
-        String res = "";
+        StringBuilder res = new StringBuilder() ;
         try (FileInputStream f = new FileInputStream(fileName)) {
             byte[] buf = new byte[4096];
             int bytesRead;
             while ((bytesRead = f.read(buf)) != -1) {
                 // System.out.write(buf, 0, bytesRead);
-                res += bytesRead;
+                String words = new String(buf, 0, bytesRead, StandardCharsets.UTF_8);
+                res.append(words.trim());
             }
-            System.out.flush();
+            // System.out.flush();
         }
-        return res;
+        return res.toString();
     }
 
     public static void deleteFile(String fileName) {
         File file = new File(fileName);
-        boolean _done = file.delete();
+        file.delete();
         // if (!done) {
         // return;
         // }
     }
 
     public static void main(String[] args) throws IOException {
-        FileManager.createFile("file.txt", "Lorem ipsum");
+        FileManager.createFile("file.txt", "Lorem ipsuuuuuuuuuuuum");
         System.out.println(FileManager.getContentFile("file.txt"));
-        FileManager.deleteFile("file.txt");
+        // FileManager.deleteFile("file.txt");
     }
 }
