@@ -1,4 +1,5 @@
 import java.io.File;
+import java.io.IOException;
 
 public class FileSearch {
 
@@ -32,11 +33,19 @@ public class FileSearch {
                     return found;
                 }
             } else if (file.getName().equals(fileName)) {
-                return file.getAbsolutePath();
+                String absolutePath = file.getAbsolutePath().replace("\\", "/");
+                int index = absolutePath.indexOf("/documents");
+                if (index != -1) {
+                    return absolutePath.substring(index+1);
+                } else {
+                    return absolutePath;
+                }
             }
         }
 
         return null;  // not found in this directory or subdirectories
     }
-
+    public static void main(String[] args) throws IOException {
+        System.out.println(FileSearch.searchFile("file.txt"));
+    }
 }
