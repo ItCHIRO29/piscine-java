@@ -1,47 +1,41 @@
 // package CatInFile;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.ByteArrayInputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 public class CatInFile {
     public static void cat(String[] args) throws IOException {
-        for (String file : args) {
+        // for (String file : args) {
 
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-                    BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    writer.write(line);
-                    // writer.newLine();
-                }
+        // try (BufferedReader reader = new BufferedReader(new
+        // InputStreamReader(System.in));
+        // BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+        // String line;
+        // while ((line = reader.readLine()) != null) {
+        // writer.write(line);
+        // // writer.newLine();
+        // }
 
-            } catch (Exception e) {
-                System.err.println("File not found" + file);
-            }
+        // } catch (Exception e) {
+        // System.err.println("File not found" + file);
+        // }
+        // }
+        if (args.length == 0) {
+            return;
         }
-    }
-
-    public static void CatMiddleware(String inputFile, String[] outputFiles) throws IOException {
-        for (String outputFile : outputFiles) {
-            try (
-                    BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-                    BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    writer.write(line);
-                    writer.newLine(); // Important to preserve line breaks!
-                }
-            } catch (IOException e) {
-                System.err.println("Error copying to file: " + outputFile);
-                throw e; // Rethrow if you want test to catch errors
+        String filename = args[0];
+        try (InputStream in = System.in;
+                FileOutputStream f = new FileOutputStream(filename)) {
+            byte[] buf = new byte[4096];
+            int bytesRead;
+            while ((bytesRead = in.read(buf)) != -1) {
+                System.out.write(buf, 0, bytesRead);
             }
+            System.out.flush();
         }
     }
 
