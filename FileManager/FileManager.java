@@ -1,5 +1,3 @@
-// package FileManager;
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
@@ -8,51 +6,45 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 public class FileManager {
+
     public static void createFile(String fileName, String content) throws IOException {
-        File file = new File(fileName);
-        boolean done = file.createNewFile();
-        if (!done) {
-            // System.out.println("Failed to created " + fileName);
-            return;
-        }
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
             writer.write(content);
             writer.newLine();
         } catch (IOException e) {
-            System.out.println("An error occurred.");
+            System.out.println("An error occurred while writing to the file: " + fileName);
             // e.printStackTrace();
         }
     }
 
     public static String getContentFile(String fileName) throws IOException {
-        if (fileName.isEmpty()) {
+        if (fileName == null || fileName.isEmpty()) {
             return "";
         }
-        StringBuilder res = new StringBuilder() ;
+        StringBuilder res = new StringBuilder();
         try (FileInputStream f = new FileInputStream(fileName)) {
             byte[] buf = new byte[4096];
             int bytesRead;
             while ((bytesRead = f.read(buf)) != -1) {
-                // System.out.write(buf, 0, bytesRead);
-                String words = new String(buf, 0, bytesRead, StandardCharsets.UTF_8);
-                res.append(words.trim());
+                String chunk = new String(buf, 0, bytesRead, StandardCharsets.UTF_8);
+                res.append(chunk);
             }
-            // System.out.flush();
         }
         return res.toString();
     }
 
-    public static void deleteFile(String fileName) {
+    public static boolean deleteFile(String fileName) {
         File file = new File(fileName);
-        file.delete();
-        // if (!done) {
-        // return;
-        // }
+        boolean deleted = file.delete();
+        if (!deleted) {
+            System.out.println("Failed to delete file: " + fileName);
+        }
+        return deleted;
     }
 
     public static void main(String[] args) throws IOException {
-        FileManager.createFile("file.txt", "Lorem ipsuuuuuuuuuuuum");
-        System.out.println(FileManager.getContentFile("file.txt"));
-        // FileManager.deleteFile("file.txt");
+        createFile("file.txt", "Lorem ipsuuuuuuuuuuuum");
+        System.out.println(getContentFile("file.txt"));
+        // deleteFile("file.txt");
     }
 }
