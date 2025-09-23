@@ -33,6 +33,7 @@ public class CatInFile {
             byte[] buf = new byte[4096];
             int bytesRead;
             while ((bytesRead = in.read(buf)) != -1) {
+                f.write(buf, 0, bytesRead);
                 System.out.write(buf, 0, bytesRead);
             }
             System.out.flush();
