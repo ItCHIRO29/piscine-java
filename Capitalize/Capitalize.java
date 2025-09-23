@@ -7,6 +7,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.StringTokenizer;
 
 public class Capitalize {
     public static void capitalize(String[] args) throws IOException {
@@ -16,19 +17,28 @@ public class Capitalize {
         try (
                 BufferedReader reader = new BufferedReader(new FileReader(args[0]));
                 BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
-            int c;
-            boolean capitalizeNext = true;
+            String line;
+            while ((line = reader.readLine()) != null) {
 
-            while ((c = reader.read()) != -1) {
-                char ch = (char) c;
-                if (Character.isWhitespace(ch)) {
-                    capitalizeNext = true;
-                    writer.write(ch);
-                } else if (capitalizeNext) {
-                    writer.write(Character.toUpperCase(ch));
-                    capitalizeNext = false;
-                } else {
-                    writer.write(Character.toLowerCase(ch));
+                StringTokenizer tokenizer = new StringTokenizer(line);
+                StringBuilder res = new StringBuilder();
+
+                while (tokenizer.hasMoreTokens()) {
+                    String word = tokenizer.nextToken();
+                    if (!word.isEmpty()) {
+
+                        res.append(Character.toUpperCase(word.charAt(0)));
+                        if (word.length() > 1) {
+                            res.append(word.substring(1).toLowerCase());
+                        }
+                        res.append(' ');
+                    }
+                }
+
+                if (res.length() > 0) {
+                    res.setLength(res.length() - 1);
+                    writer.write(res.toString());
+                    writer.newLine();
                 }
             }
         }
