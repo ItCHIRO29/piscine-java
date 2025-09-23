@@ -18,7 +18,7 @@ public class CatInFile {
                 String line;
                 while ((line = reader.readLine()) != null) {
                     writer.write(line);
-                    writer.newLine();
+                    // writer.newLine();
                 }
 
             } catch (Exception e) {
