@@ -1,3 +1,4 @@
+package CatInFile;
 // package CatInFile;
 
 import java.io.BufferedReader;
@@ -15,11 +16,10 @@ public class CatInFile {
 
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
                     BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
-                System.out.println("Enter the file content: ");
                 String line;
                 while ((line = reader.readLine()) != null) {
                     writer.write(line);
-                    // writer.newLine();
+                    writer.newLine();
                 }
 
             } catch (Exception e) {
