@@ -3,6 +3,7 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.ByteArrayInputStream;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -23,6 +24,23 @@ public class CatInFile {
 
             } catch (Exception e) {
                 System.err.println("File not found" + file);
+            }
+        }
+    }
+
+    public static void CatMiddleware(String inputFile, String[] outputFiles) throws IOException {
+        for (String outputFile : outputFiles) {
+            try (
+                    BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                    BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    writer.write(line);
+                    writer.newLine(); // Important to preserve line breaks!
+                }
+            } catch (IOException e) {
+                System.err.println("Error copying to file: " + outputFile);
+                throw e; // Rethrow if you want test to catch errors
             }
         }
     }
