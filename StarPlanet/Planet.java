@@ -33,23 +33,18 @@ public class Planet extends CelestialObject {
         return String.format("%s circles around %s at the %.3f AU",getName(), centerStar.getName() ,distance);
     }
     @Override
-    public boolean equals(Object c) {
-        if (c == null || getClass() != c.getClass()) {
-            return false; 
-        } else if (this == c) {
-            return true;
-        }
-        Planet c1 = (Planet) c ;
-        return 
-         Double.compare(x, c1.x) == 0 
-        && Double.compare(y, c1.y) == 0 
-        && Double.compare(z, c1.z) == 0 
-        // && Double.compare(centerStar, c1.centerStar) == 0 
-        && Objects.equals(name, c1.name);
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Planet other = (Planet) obj;
+
+        return super.equals(obj) && Objects.equals(centerStar, other.centerStar);
     }
+
     @Override
     public int hashCode() {
-        return centerStar != null ? centerStar.hashCode() : 0;
+        return Objects.hash(super.hashCode(), centerStar);
     }
     //main
     public static void main(String[] args) {
