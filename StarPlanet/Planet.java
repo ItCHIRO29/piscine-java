@@ -23,7 +23,7 @@ public class Planet extends CelestialObject {
     public Star getCenterStar() {
         return centerStar;
     }
-    public void setcenterStar(Star centerStar) {
+    public void setCenterStar(Star centerStar) {
         this.centerStar = centerStar;
     }
     @Override
