@@ -49,7 +49,7 @@ public class CelestialObject {
         this.name = name;
     }
 
-    public double getDistanceBetween(CelestialObject c1 , CelestialObject c2) {
+    static double getDistanceBetween(CelestialObject c1 , CelestialObject c2) {
         double dx = c1.x - c2.x;
         double dy = c1.y - c2.y;
         double dz = c1.z - c2.z;
