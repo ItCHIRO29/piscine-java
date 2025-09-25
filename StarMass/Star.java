@@ -7,19 +7,21 @@ public class Star extends CelestialObject {
         return magnitude;
     }
     public Star() {
-        this.x = 0.0;
-        this.y = 0.0;
-        this.z = 0.0;
+        // this.x = 0.0;
+        // this.y = 0.0;
+        // this.z = 0.0;
+        // this.mass = 0;
+        super();
         this.magnitude = 0.0;
-        this.mass = 0;
-        this.name = "Soleil";
+        // this.name = "Soleil";
     }
     public Star(String name ,double x, double y, double z,double magnitude, int mass) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
-        this.mass = mass;
-        this.name = name;
+        // this.x = x;
+        // this.y = y;
+        // this.z = z;
+        // this.mass = mass;
+        // this.name = name;
+        super(name,x,y,z,mass);
         this.magnitude = magnitude;
     }
     public void setMagnitude(double magnitude) {
