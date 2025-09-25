@@ -3,7 +3,7 @@
 public class CelestialObject {
     public double x,y,z;
     public String name;
-    static double KM_IN_ONE_AU = 150000000.0;
+    private static double KM_IN_ONE_AU = 150000000.0;
     public CelestialObject() {
         this.x = 0.0;
         this.y = 0.0;
