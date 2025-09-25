@@ -49,7 +49,7 @@ public class CelestialObject {
         this.name = name;
     }
 
-    static double getDistanceBetween(CelestialObject c1 , CelestialObject c2) {
+    public double getDistanceBetween(CelestialObject c1 , CelestialObject c2) {
         double dx = c1.x - c2.x;
         double dy = c1.y - c2.y;
         double dz = c1.z - c2.z;
@@ -65,12 +65,12 @@ public class CelestialObject {
         double dist = Math.sqrt(dx * dx + dy * dy + dz * dz ) * KM_IN_ONE_AU; 
         return dist;
     }
-    public static void main(String[] args) {
-        CelestialObject defaultStar = new CelestialObject();
-        CelestialObject earth = new CelestialObject("Terre", 1.0, 2.0, 2.0);
+    // public static void main(String[] args) {
+    //     CelestialObject defaultStar = new CelestialObject();
+    //     CelestialObject earth = new CelestialObject("Terre", 1.0, 2.0, 2.0);
 
-        System.out.println(CelestialObject.getDistanceBetween(defaultStar, earth));
-        System.out.println(CelestialObject.getDistanceBetweenInKm(defaultStar, earth));
-        System.out.println(CelestialObject.KM_IN_ONE_AU);
-    }
+    //     System.out.println(CelestialObject.getDistanceBetween(defaultStar, earth));
+    //     System.out.println(CelestialObject.getDistanceBetweenInKm(defaultStar, earth));
+    //     System.out.println(CelestialObject.KM_IN_ONE_AU);
+    // }
 }
