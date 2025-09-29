@@ -28,7 +28,11 @@ public class Sorcerer extends Character implements Healer {
     @Override
     public void attack(Character player) {
         heal(this);
-        player.takeDamage(10);
+        if (player.weapon != null) {
+            player.takeDamage(weapon.getDamage());
+        } else {
+            player.takeDamage(10);
+        }
     }
     @Override
     public void takeDamage(int damage){

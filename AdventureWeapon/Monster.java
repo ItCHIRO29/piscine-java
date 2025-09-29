@@ -13,7 +13,11 @@ public class Monster extends Character {
     }
     @Override
     public void attack(Character player) {
-        player.takeDamage(7);
+        if (player.weapon != null) {
+            player.takeDamage(weapon.getDamage());
+        } else {
+            player.takeDamage(7);
+        }
     }
     @Override
     public void takeDamage(int damage){
