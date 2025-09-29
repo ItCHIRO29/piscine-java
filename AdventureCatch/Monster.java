@@ -14,7 +14,7 @@ public class Monster extends Character {
     }
     @Override
     public void attack(Character player) throws DeadCharacterException {
-        if (player.getCurrentHealth() <= 0) {
+        if (player.getCurrentHealth() <= 0 || this.getCurrentHealth() <= 0) {
             throw new DeadCharacterException(this);
         }
         int damage = (getWeapon() != null) ? getWeapon().getDamage() : 7;
@@ -22,7 +22,7 @@ public class Monster extends Character {
     }
     @Override
     public void takeDamage(int damage) throws DeadCharacterException{
-        if (this.getCurrentHealth() <= 0) {
+        if (this.getCurrentHealth() <= 0 || this.getCurrentHealth() <= 0) {
             throw new DeadCharacterException(this);
         }
         // currentHealth -= damage;

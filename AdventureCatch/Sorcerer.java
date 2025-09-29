@@ -47,7 +47,7 @@ public class Sorcerer extends Character implements Healer {
     @Override
     public void takeDamage(int damage) throws DeadCharacterException{
         // currentHealth -= damage;
-        if (this.getCurrentHealth() <= 0) {
+        if (this.getCurrentHealth() <= 0 ) {
             throw new DeadCharacterException(this);
         }
         // int damageReduced =  damage - Math.round((damage * 80 ) / 100);

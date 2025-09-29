@@ -37,7 +37,7 @@ public class Templar extends Character implements Healer, Tank {
     }
     @Override
     public void attack(Character player) throws DeadCharacterException {
-        if (player.getCurrentHealth() <= 0) {
+        if (player.getCurrentHealth() <= 0 || this.getCurrentHealth() <= 0) {
             throw new DeadCharacterException(this);
         }
         heal(this);
