@@ -13,7 +13,7 @@ public class Sorcerer extends Character implements Healer {
     }
     @Override
     public void heal(Character player) throws DeadCharacterException {
-        if (player.getCurrentHealth() <= 0) {
+        if (player.getCurrentHealth() <= 0 || this.getCurrentHealth() <= 0) {
             throw new DeadCharacterException(this);
         }
         player.setCurrentHealth(player.getCurrentHealth() + healCapacity);
@@ -32,7 +32,7 @@ public class Sorcerer extends Character implements Healer {
     }
     @Override
     public void attack(Character player) throws DeadCharacterException {
-        if (player.getCurrentHealth() <= 0) {
+        if (player.getCurrentHealth() <= 0 || this.getCurrentHealth() <= 0) {
             throw new DeadCharacterException(this);
         }
         heal(this);
