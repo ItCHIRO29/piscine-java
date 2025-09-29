@@ -18,7 +18,7 @@ public class Templar extends Character implements Healer, Tank {
     }
     @Override
     public String toString() {
-        String weaponInfo = (weapon != null) ? weapon.toString() : "no weapon";
+        String weaponInfo = (getWeapon() != null) ? getWeapon().toString() : "no weapon";
         
         if (this.getCurrentHealth() <= 0 ) {
             return String.format("%s has been beaten, even with its %d shield. So bad, it could heal %d HP. He has the weapon %s", getName(),getShield(), getHealCapacity(), weaponInfo);
@@ -35,7 +35,7 @@ public class Templar extends Character implements Healer, Tank {
     @Override
     public void attack(Character player) {
         heal(this);
-        int damage = (weapon != null) ? weapon.getDamage() : 6;
+        int damage = (getWeapon() != null) ? getWeapon().getDamage() : 6;
         player.takeDamage(damage);
 
         // if (player.weapon == null) {

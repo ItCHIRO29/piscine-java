@@ -6,7 +6,7 @@ public abstract  class Character {
     private final int maxHealth;  
     private int currentHealth;  
     private final String name;
-    public final Weapon weapon;
+    private final Weapon weapon;
     private static List<Character> allCharacters = new ArrayList<>(); 
     public Character(String name, int maxHealth, Weapon weapon) {
         this.maxHealth = maxHealth;

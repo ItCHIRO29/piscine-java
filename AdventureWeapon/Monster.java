@@ -6,7 +6,7 @@ public class Monster extends Character {
     }
     @Override
     public String toString() {
-        String weaponInfo = (weapon != null) ? weapon.toString() : "no weapon";
+        String weaponInfo = (getWeapon() != null) ? getWeapon().toString() : "no weapon";
         if (getCurrentHealth() <= 0 ) {
             return String.format("%s is a monster and is dead. He has the weapon %s", getName(), weaponInfo);
         }
@@ -14,7 +14,7 @@ public class Monster extends Character {
     }
     @Override
     public void attack(Character player) {
-        int damage = (weapon != null) ? weapon.getDamage() : 7;
+        int damage = (getWeapon() != null) ? getWeapon().getDamage() : 7;
         player.takeDamage(damage);
     }
     @Override
