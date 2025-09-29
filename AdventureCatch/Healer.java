@@ -1,4 +1,4 @@
 public interface Healer {
-    void heal(Character player);
+    void heal(Character player) throws DeadCharacterException;;
     int getHealCapacity();
 }

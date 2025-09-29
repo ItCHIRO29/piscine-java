@@ -40,8 +40,8 @@ public abstract  class Character {
         return String.format("%s : %d/%d", this.name, this.currentHealth, this.maxHealth);
     }
 
-    abstract public void takeDamage(int damage);
-    abstract public void attack(Character player);
+    abstract public void takeDamage(int damage) throws DeadCharacterException;;
+    abstract public void attack(Character player) throws DeadCharacterException;;
 
     /************************* */
     public static String printStatus() {
@@ -61,11 +61,21 @@ public abstract  class Character {
 
     public static Character fight(Character c1, Character c2) {
         while (c1.getCurrentHealth() > 0 && c2.getCurrentHealth() > 0) {
-            c1.attack(c2);
+            try {
+                
+                c1.attack(c2);
+            } catch (DeadCharacterException e) {
+                break;
+            }
+            
             if (c2.getCurrentHealth() <= 0) {
                 return c1;
             }
-            c2.attack(c1);
+            try { 
+                c2.attack(c1);
+            } catch (DeadCharacterException e) {
+                break;
+            }
             if (c1.getCurrentHealth() <= 0) {
                 return c2;
             }
