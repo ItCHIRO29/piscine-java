@@ -25,7 +25,7 @@ public abstract  class Character {
         return name;
     }
 
-    public void setCurrentHealth(int ch) {
+    protected void setCurrentHealth(int ch) {
         this.currentHealth = ch;
     }
     @Override
