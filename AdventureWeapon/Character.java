@@ -26,7 +26,9 @@ public abstract  class Character {
     public String getName() {
         return name;
     }
-
+    public Weapon getWeapon() {
+        return weapon;
+    }
     protected void setCurrentHealth(int ch) {
         this.currentHealth = ch;
     }
