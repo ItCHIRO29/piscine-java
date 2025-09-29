@@ -3,9 +3,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Character {
-    public final int maxHealth;  
-    public int currentHealth;  
-    public final String name;
+    private final int maxHealth;  
+    private int currentHealth;  
+    private final String name;
     private static List<Character> allCharacters = new ArrayList<>(); 
     public Character(String name, int maxHealth) {
         this.maxHealth = maxHealth;
