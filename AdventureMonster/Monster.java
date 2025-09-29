@@ -5,9 +5,9 @@ public class Monster extends Character {
     @Override
     public String toString() {
         if (getCurrentHealth() <= 0 ) {
-            return String.format("%s : is a monster and is dead", getName());
+            return String.format("%s is a monster and is dead", getName());
         }
-        return String.format("%s : is a monster with %d HP", getName(), getCurrentHealth());
+        return String.format("%s is a monster with %d HP", getName(), getCurrentHealth());
     }
     public static void main(String[] args) {
         Character aragorn = new Character("Aragorn", 20);
