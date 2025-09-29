@@ -18,10 +18,12 @@ public class Templar extends Character implements Healer, Tank {
     }
     @Override
     public String toString() {
+        String weaponInfo = (weapon != null) ? weapon.toString() : "no weapon";
+        
         if (this.getCurrentHealth() <= 0 ) {
-            return String.format("%s has been beaten, even with its %d shield. So bad, it could heal %d HP. He has the weapon %s", getName(),getShield(), getHealCapacity(), w.toString());
+            return String.format("%s has been beaten, even with its %d shield. So bad, it could heal %d HP. He has the weapon %s", getName(),getShield(), getHealCapacity(), weaponInfo);
         }
-        return String.format("%s is a strong Templar with %d HP. It can heal %d HP and has a shield of %d. He has the weapon %s", getName(), getCurrentHealth(), getHealCapacity(), this.shield, w.toString());
+        return String.format("%s is a strong Templar with %d HP. It can heal %d HP and has a shield of %d. He has the weapon %s", getName(), getCurrentHealth(), getHealCapacity(), this.shield, weaponInfo);
     }
     @Override
     public void heal(Character player) {
@@ -33,11 +35,13 @@ public class Templar extends Character implements Healer, Tank {
     @Override
     public void attack(Character player) {
         heal(this);
-        if (player.weapon != null) {
-            player.takeDamage(weapon.getDamage());
-        } else {
-            player.takeDamage(6);
-        }
+        int damage = (weapon != null) ? weapon.getDamage() : 6;
+        player.takeDamage(damage);
+
+        // if (player.weapon == null) {
+        // } else {
+        //     player.takeDamage(weapon.getDamage());
+        // }
     }
     @Override
     public void takeDamage(int damage){

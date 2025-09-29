@@ -7,7 +7,10 @@ public class main {
         Monster troll = new Monster("Troll", 30,  massue);
         Sorcerer dumbledore = new Sorcerer("Dumbledore", 25, 5, baguette);
         Templar alistair = new Templar("Alistair", 18, 2, 3, narsil);
-
+        
+        Sorcerer x = new Sorcerer("xx", 20, 2 , null);
+        Sorcerer Y = new Sorcerer("yy", 30, 4 , new Weapon("nem", 16));
+        x.attack(Y);
         Character.fight(alistair, troll);
 
         System.out.println(Character.printStatus());

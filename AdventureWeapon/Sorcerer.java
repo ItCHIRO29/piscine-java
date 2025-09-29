@@ -1,10 +1,10 @@
 public class Sorcerer extends Character implements Healer {
     private final int healCapacity;
-    private final Weapon w;
+    protected final Weapon weapon;
 
-    public Sorcerer(String name , int maxHealth, int healCapacity ,Weapon w) {
-        super(name, maxHealth, w);
-        this.w =w ;
+    public Sorcerer(String name , int maxHealth, int healCapacity ,Weapon weapon) {
+        super(name, maxHealth, weapon);
+        this.weapon = weapon ;
         this.healCapacity = healCapacity;
     }
     @Override
@@ -20,19 +20,23 @@ public class Sorcerer extends Character implements Healer {
     }
     @Override
     public String toString() {
+        String weaponInfo = (weapon != null) ? weapon.toString() : "no weapon";
+        
         if (this.getCurrentHealth() <= 0 ) {
-            return String.format("%s is a dead sorcerer. So bad, it could heal %d HP. He has the weapon %s", getName(), getHealCapacity(), w.toString());
+            return String.format("%s is a dead sorcerer. So bad, it could heal %d HP. He has the weapon %s", getName(), getHealCapacity(), weaponInfo);
         }
-        return String.format("%s is a sorcerer with %d HP. It can heal %d HP. He has the weapon %s", getName(), getCurrentHealth(), getHealCapacity(),w.toString());
+        return String.format("%s is a sorcerer with %d HP. It can heal %d HP. He has the weapon %s", getName(), getCurrentHealth(), getHealCapacity(),weaponInfo);
     }
     @Override
     public void attack(Character player) {
         heal(this);
-        if (player.weapon != null) {
-            player.takeDamage(weapon.getDamage());
-        } else {
-            player.takeDamage(10);
-        }
+        int damage = (weapon != null) ? weapon.getDamage() : 10;
+        player.takeDamage(damage);
+        // if (weapon == null) {
+        //     player.takeDamage(10);
+        //     //return;
+        // } else {
+        // }
     }
     @Override
     public void takeDamage(int damage){
