@@ -15,6 +15,6 @@ public class Weapon {
     @Override
     public String toString() {
         int damage = (this != null) ? getDamage() : 0;
-        return String.format("%s deals %d damages.", getName(), damage);
+        return String.format("%s deals %d damages", getName(), damage);
     }
 }
