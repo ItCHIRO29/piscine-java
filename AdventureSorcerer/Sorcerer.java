@@ -1,5 +1,5 @@
 public class Sorcerer extends Character implements Healer {
-    private int healCapacity;
+    private final int healCapacity;
 
     public Sorcerer(String name , int maxHealth, int healCapacity ) {
         super(name, maxHealth);
@@ -12,6 +12,9 @@ public class Sorcerer extends Character implements Healer {
     @Override
     public void heal(Character player) {
         player.setCurrentHealth(player.getCurrentHealth() + healCapacity);
+        if (player.getCurrentHealth() >  player.getMaxHealth()) {
+            player.setCurrentHealth(player.getMaxHealth());
+        }
     }
     @Override
     public String toString() {
@@ -24,6 +27,13 @@ public class Sorcerer extends Character implements Healer {
         Sorcerer gandalf = new Sorcerer("Gandalf", 20, 5);
         Character frodon = new Character("Frodon", 20);
         Sorcerer saroumane = new Sorcerer("saroumane", 10, 3);
+        /////
+        Sorcerer ron = new Sorcerer("Ron Weasley", 20, 1);
+        Sorcerer dor = new Sorcerer("Dumbledore", 30, 8);
+
+        ron.takeDamage(12);
+        dor.heal(ron);
+        dor.heal(ron);
 
         Character.fight(frodon, saroumane);
         
