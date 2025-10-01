@@ -11,13 +11,13 @@ public class KeepTheChange {
         
         List<Integer> res = new ArrayList<>();
 
-        for (Integer coin : coins) {
+        for (Integer coin : coinsList) {
             while (amount >= coin) {
                 amount -= coin;
                 res.add(coin);
             }
-            
         }
+        
         if (amount != 0) {
             return List.of();
         }
