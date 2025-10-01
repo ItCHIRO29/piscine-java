@@ -5,8 +5,10 @@ import java.util.List;
 public class SortList {
 
     public static List<Integer> sort(List<Integer> list) {
-        if (list == null || list.isEmpty()) {
+        if (list == null ) {
             return List.of();
+        } else if (list.isEmpty()) {
+            return null;
         }
         List<Integer> res = new ArrayList<>(list);
         Collections.sort(res);
@@ -14,8 +16,10 @@ public class SortList {
     }
 
     public static List<Integer> sortReverse(List<Integer> list) {
-        if (list == null || list.isEmpty()) {
+        if (list == null ) {
             return List.of();
+        } else if (list.isEmpty()) {
+            return null;
         }
         List<Integer> res = new ArrayList<>(list);
         Collections.sort(res);
