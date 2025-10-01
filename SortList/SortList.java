@@ -6,7 +6,7 @@ public class SortList {
 
     public static List<Integer> sort(List<Integer> list) {
         if (list == null || list.isEmpty()) {
-            return null;
+            return List.of();
         }
         List<Integer> res = new ArrayList<>(list);
         Collections.sort(res);
@@ -15,7 +15,7 @@ public class SortList {
 
     public static List<Integer> sortReverse(List<Integer> list) {
         if (list == null || list.isEmpty()) {
-            return null;
+            return List.of();
         }
         List<Integer> res = new ArrayList<>(list);
         Collections.sort(res);
