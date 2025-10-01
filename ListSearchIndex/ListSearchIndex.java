@@ -18,7 +18,8 @@ public class ListSearchIndex {
         return list.indexOf(value) == -1 ? null : list.indexOf(value);
     }
     public static List<Integer> findAllIndexes(List<Integer> list, Integer value) {
-        if (list.isEmpty()) {
+                if (list == null || list.isEmpty()) {
+
             return List.of();
         }
          List<Integer> res = new ArrayList<>();
