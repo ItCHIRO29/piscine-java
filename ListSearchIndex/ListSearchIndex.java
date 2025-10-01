@@ -27,8 +27,6 @@ public class ListSearchIndex {
         for (int i = 0; i < list.size(); i++) {
             if (Objects.equals(list.get(i), value)) {
                 res.add(i);
-            } else {
-                return res;
             }
         }
         return res;
@@ -36,6 +34,6 @@ public class ListSearchIndex {
     public static void main(String[] args) {
         System.out.println(ListSearchIndex.findLastIndex(List.of(9, 13, 89, 8, 23, 1, 0, 89), 89));
         System.out.println(ListSearchIndex.findFirstIndex(List.of(9, 13, 89, 8, 23, 1, 0, 89), 89));
-        System.out.println(ListSearchIndex.findAllIndexes(List.of(9, 13, 89, 8, 23, 1, 0, 89), 88).toString());
+        System.out.println(ListSearchIndex.findAllIndexes(List.of(43784, 0, 1903, 3847, 327, 327, 3289), 89).toString());
     }
 }
