@@ -68,6 +68,9 @@ public class RegexReplace {
             if (!(firstPart.equals("com") || firstPart.equals("org") || firstPart.equals("net"))) {
                 firstPart = "*".repeat(firstPart.length());
             }
+            if (!(secondPart.equals("com") || secondPart.equals("org") || secondPart.equals("net"))) {
+                secondPart = "*".repeat(secondPart.length());
+            }
         } else {
             if (!(firstPart.equals("com") || firstPart.equals("org") || firstPart.equals("net"))) {
                 firstPart = "*".repeat(firstPart.length());
@@ -97,8 +100,8 @@ public class RegexReplace {
         } else {
             domain = firstPart + "." + secondPart;
         }
-        // System.out.println("Top part ===> " + topPart);
-        // System.out.println("domain = " + domain);
+        System.out.println("Top part ===> " + topPart);
+        System.out.println("domain = " + domain);
         return username + "@" + domain;
     }
     public static void main(String[] args) throws IOException {
