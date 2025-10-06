@@ -44,6 +44,9 @@ public class FormatDate {
         int minutes = time.getMinute();
         int sec = time.getSecond();
         int mil = time.getNano();
+        if (mil <= 0) {
+            return String.format("%d:%d:%d", hours, minutes, sec );
+        }
         return String.format("%d:%d:%d.%d", hours, minutes, sec , mil);
     }
 
