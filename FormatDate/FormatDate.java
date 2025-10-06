@@ -29,8 +29,9 @@ public class FormatDate {
         String month = date.getMonth().getDisplayName(TextStyle.FULL, Locale.ITALIAN).toLowerCase();
         int day = date.getDayOfMonth();
         int yy = date.getYear();
-
-        return String.format("%s %d %d", month , day , yy );
+        String yystr = Integer.toString(yy);
+        String YearStr = yystr.substring(yystr.length() - 2);
+        return String.format("%s %d %s", month , day , YearStr );
     }
 
     public static String formatIso(LocalTime time) {
