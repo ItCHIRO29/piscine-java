@@ -11,7 +11,11 @@ public class DifferenceBetweenDate {
         if (localTime1 == null || localTime2 == null ) {
             return null;
         }
-        return Duration.between(localTime1, localTime2);
+        Duration x = Duration.between(localTime1, localTime2);
+        if (x.isNegative()) {
+            x = x.negated();
+        }
+        return x;
     }
 
     public static Period periodBetweenDate(LocalDate date1, LocalDate date2) {
@@ -19,10 +23,9 @@ public class DifferenceBetweenDate {
         if (date1 == null || date2 == null ) {
             return null;
         }
-        // Period x = Period.between(date1, date2);
-        // if (x < 0) {
-        //     Period.between(date1, date2)
-        // }
+        if (date2.isBefore(date1)) {
+            return Period.between(date2, date1);
+        }
         return Period.between(date1, date2);
     }
 
