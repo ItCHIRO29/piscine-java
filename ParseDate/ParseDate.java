@@ -9,7 +9,7 @@ public class ParseDate {
 
     public static LocalDateTime parseIsoFormat(String stringDate) {
         // your code here
-        if (stringDate.isEmpty() || stringDate == null) {
+        if (stringDate == null || stringDate.isEmpty()) {
             return null;
         }
         LocalDateTime time = LocalDateTime.parse(stringDate);
@@ -17,7 +17,7 @@ public class ParseDate {
     }
 
     public static LocalDate parseFullTextFormat(String stringDate) {
-         if (stringDate.isEmpty() || stringDate == null) {
+         if (stringDate == null || stringDate.isEmpty()) {
             return null;
         }
         DateTimeFormatter formatter = new DateTimeFormatterBuilder()
@@ -30,7 +30,7 @@ public class ParseDate {
 
     public static LocalTime parseTimeFormat(String stringDate) {
         //null if eùmpty
-        if (stringDate.isEmpty() || stringDate == null) {
+        if (stringDate == null || stringDate.isEmpty()) {
             return null;
         }
         // your code here
