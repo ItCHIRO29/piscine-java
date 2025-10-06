@@ -9,11 +9,17 @@ public class ParseDate {
 
     public static LocalDateTime parseIsoFormat(String stringDate) {
         // your code here
+        if (stringDate.isEmpty()) {
+            return null;
+        }
         LocalDateTime time = LocalDateTime.parse(stringDate);
         return time;
     }
 
     public static LocalDate parseFullTextFormat(String stringDate) {
+         if (stringDate.isEmpty()) {
+            return null;
+        }
         DateTimeFormatter formatter = new DateTimeFormatterBuilder()
             .parseCaseInsensitive()  // this makes parsing ignore case
             .appendPattern("EEEE dd MMMM yyyy")
@@ -23,6 +29,9 @@ public class ParseDate {
     }
 
     public static LocalTime parseTimeFormat(String stringDate) {
+        if (stringDate.isEmpty()) {
+            return null;
+        }
         // your code here
         String[] parsedHours = stringDate.replaceAll(",", "").split(" ");
         int hours = Integer.parseInt(parsedHours[0]);
