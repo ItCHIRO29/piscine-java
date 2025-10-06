@@ -12,7 +12,7 @@ public class FormatDate {
             return null;
         }
         int day = dateTime.getDayOfMonth();
-        String month = dateTime.getMonth().getDisplayName(TextStyle.FULL, Locale.FRENCH).toLowerCase(); 
+        String month = dateTime.getMonth().getDisplayName(TextStyle.FULL, Locale.FRENCH).substring(0,3).toLowerCase(); 
         int year = dateTime.getYear();
         int hours = dateTime.getHour();
         int minutes = dateTime.getMinute();
@@ -51,7 +51,7 @@ public class FormatDate {
     }
 
     public static void main(String[] args) {
-        System.out.println(FormatDate.formatToFullText(LocalDateTime.of(2021, 8, 22, 13, 25, 46)));
+        System.out.println(FormatDate.formatToFullText(LocalDateTime.of(2021, 11, 22, 13, 25, 46)));
         System.out.println(FormatDate.formatSimple(LocalDate.of(2022, 2, 13)));
         System.out.println(FormatDate.formatIso(LocalTime.of(16, 18, 56, 8495847)));
     }
