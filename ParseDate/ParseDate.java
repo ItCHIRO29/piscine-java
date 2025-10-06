@@ -29,6 +29,7 @@ public class ParseDate {
     }
 
     public static LocalTime parseTimeFormat(String stringDate) {
+        //null if eùmpty
         if (stringDate.isEmpty()) {
             return null;
         }
