@@ -75,8 +75,9 @@ public class RegexReplace {
             if ((secondPart.equals("com") || secondPart.equals("org") || secondPart.equals("net"))) {
                 secondPart = "*".repeat(secondPart.length());
             }
-            // if (!(TopPart.equals("com") || TopPart.equals("org") || TopPart.equals("net"))) {
-            //     TopPart = "*".repeat(TopPart.length());
+
+            // if (!(topPart.equals("com") || topPart.equals("org") || topPart.equals("net"))) {
+            topPart = "*".repeat(topPart.length());
             // }
         }
         // for (int i = 0; i < domainParts.length - 1; i++) {
@@ -107,6 +108,7 @@ public class RegexReplace {
         System.out.println("*****************************************************");
         System.out.println(RegexReplace.obfuscateEmail("john_doeeee@example.com"));
         System.out.println(RegexReplace.obfuscateEmail("jann@example.co.org"));
+        System.out.println(RegexReplace.obfuscateEmail("jann@example.co.edu"));
         System.out.println(RegexReplace.obfuscateEmail("jackob@example.fr"));
     }
 }
