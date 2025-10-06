@@ -48,7 +48,7 @@ public class RegexReplace {
         }
 
         // Obfuscate domain
-        String[] domainParts = domain.split("\\.");
+        String[] domainParts = domain.split(".");
         String firstPart = "";
         String secondPart = "";
         String TopPart = "";
