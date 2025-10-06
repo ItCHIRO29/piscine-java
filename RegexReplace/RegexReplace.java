@@ -6,7 +6,7 @@ public class RegexReplace {
         if (s == null || s.isEmpty()) {
             return null;
         }
-    // Remove "cm" if directly after a number and followed by space, punctuation, or end of string
+        // Remove "cm" if directly after a number and followed by space, punctuation, or end of string
         s = s.replaceAll("(\\d+)cm(?=\\s|[.!?,]|$)", "$1");
 
         // Remove "€" if directly after a number and followed by space, punctuation, or end of string
