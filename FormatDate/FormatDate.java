@@ -18,7 +18,7 @@ public class FormatDate {
         int minutes = dateTime.getMinute();
         int sec = dateTime.getSecond();
 
-        return String.format("Le %d %s de l'an %d à %dh%dm et %ds", day , month ,  year , hours, minutes, sec);
+        return String.format("Le %d %s. de l'an %d à %dh%dm et %ds", day , month ,  year , hours, minutes, sec);
     }
 
     public static String formatSimple(LocalDate date) {
