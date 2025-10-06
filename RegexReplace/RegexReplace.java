@@ -48,10 +48,10 @@ public class RegexReplace {
         }
 
         // Obfuscate domain
-        String[] domainParts = domain.split(".");
+        String[] domainParts = domain.split("\\.");
         String firstPart = "";
         String secondPart = "";
-        String TopPart = "";
+        String topPart = "";
         boolean changed = false;
         if (domainParts.length < 3 ) {
             firstPart = domainParts[0];
@@ -60,9 +60,10 @@ public class RegexReplace {
         } else {
             firstPart = domainParts[0];
             secondPart = domainParts[1];
-            TopPart = domainParts[2];
+            topPart = domainParts[2];
+        // System.out.println("2 element on the doimain ============+>" + domainParts[2]);
         }
-        
+        // System.out.println(Arrays.toString(domainParts[2]));
         if (changed) {
             if (!(firstPart.equals("com") || firstPart.equals("org") || firstPart.equals("net"))) {
                 firstPart = "*".repeat(firstPart.length());
@@ -89,8 +90,14 @@ public class RegexReplace {
         // }
 
         // domain = String.join(".", domainParts);
-        domain = firstPart + "." + secondPart + "." + TopPart; 
-
+        // domain = firstPart + "." + secondPart + "." + topPart; 
+        if (!topPart.isEmpty()) {
+            domain = firstPart + "." + secondPart + "." + topPart;
+        } else {
+            domain = firstPart + "." + secondPart;
+        }
+        // System.out.println("Top part ===> " + topPart);
+        // System.out.println("domain = " + domain);
         return username + "@" + domain;
     }
     public static void main(String[] args) throws IOException {
