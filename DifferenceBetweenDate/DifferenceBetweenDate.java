@@ -19,6 +19,10 @@ public class DifferenceBetweenDate {
         if (date1 == null || date2 == null ) {
             return null;
         }
+        // Period x = Period.between(date1, date2);
+        // if (x < 0) {
+        //     Period.between(date1, date2)
+        // }
         return Period.between(date1, date2);
     }
 
@@ -26,6 +30,10 @@ public class DifferenceBetweenDate {
         // your code here
         if (dateTime1 == null || dateTime2 == null ) {
             return null;
+        }
+        Long x = Duration.between(dateTime1, dateTime2).toHours();
+        if (x < 0) {
+            return -Duration.between(dateTime1, dateTime2).toHours();
         }
         return Duration.between(dateTime1, dateTime2).toHours();
     }
