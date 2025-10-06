@@ -49,16 +49,47 @@ public class RegexReplace {
 
         // Obfuscate domain
         String[] domainParts = domain.split("\\.");
-        for (int i = 0; i < domainParts.length - 1; i++) {
-            domainParts[i] = "*".repeat(domainParts[i].length());
+        String firstPart = "";
+        String secondPart = "";
+        String TopPart = "";
+        boolean changed = false;
+        if (domainParts.length < 3 ) {
+            firstPart = domainParts[0];
+            secondPart = domainParts[1];
+            changed = true;
+        } else {
+            firstPart = domainParts[0];
+            secondPart = domainParts[1];
+            TopPart = domainParts[2];
         }
-
-        String tld = domainParts[domainParts.length - 1].toLowerCase();
-        if (!(tld.equals("com") || tld.equals("org") || tld.equals("net"))) {
-            domainParts[domainParts.length - 1] = "*".repeat(tld.length());
+        
+        if (changed) {
+            if (!(firstPart.equals("com") || firstPart.equals("org") || firstPart.equals("net"))) {
+                firstPart = "*".repeat(firstPart.length());
+            }
+        } else {
+            if (!(firstPart.equals("com") || firstPart.equals("org") || firstPart.equals("net"))) {
+                firstPart = "*".repeat(firstPart.length());
+            }
+            if ((secondPart.equals("com") || secondPart.equals("org") || secondPart.equals("net"))) {
+                secondPart = "*".repeat(secondPart.length());
+            }
+            // if (!(TopPart.equals("com") || TopPart.equals("org") || TopPart.equals("net"))) {
+            //     TopPart = "*".repeat(TopPart.length());
+            // }
         }
+        // for (int i = 0; i < domainParts.length - 1; i++) {
+        //     // domainParts[i] = "*".repeat(domainParts[i].length());
 
-        domain = String.join(".", domainParts);
+        //     // String tld = domainParts[domainParts.length - 1].toLowerCase();
+        //     || !(secondPart.equals("com") || secondPart.equals("org") || secondPart.equals("net"))
+        //     || !(TopPart.equals("com") || TopPart.equals("org") || TopPart.equals("net"))) {
+        //         domainParts[i] = "*".repeat(TopPart.length());
+        //     }
+        // }
+
+        // domain = String.join(".", domainParts);
+        domain = firstPart + "." + secondPart + "." + TopPart; 
 
         return username + "@" + domain;
     }
