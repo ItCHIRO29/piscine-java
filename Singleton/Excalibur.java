@@ -1,7 +1,7 @@
 public class Excalibur {
     private final String name;
     private static final Excalibur instance = new Excalibur("Sword");
-    public Excalibur(String name) {
+    private Excalibur(String name) {
         // name = "Sword";
         this.name = name;
 
